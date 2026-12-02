@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    env_file: ${ENV_FILE:-.env}
+    depends_on: [postgres, redis]
+    ports: ["3000:3000"]
+  worker:
+    build: .
+    command: ["node", "dist/apps/worker/src/main.js"]
+    env_file: ${ENV_FILE:-.env}
+    depends_on: [postgres, redis]
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_DB: hermes_hub, POSTGRES_USER: hermes, POSTGRES_PASSWORD: change-me }
+    volumes: [postgres-data:/var/lib/postgresql/data]
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction", "--requirepass", "change-me"]
+    volumes: [redis-data:/data]
+volumes: { postgres-data: {}, redis-data: {} }

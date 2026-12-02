@@ -1,0 +1,75 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+}
+
+model Application {
+ id String @id @default(uuid())
+ code String @unique
+ name String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ providerAccounts ProviderAccount[]
+ notifications Notification[]
+}
+model ProviderAccount {
+ id String @id @default(uuid())
+ applicationId String
+ provider String
+ accountCode String
+ enabled Boolean @default(false)
+ application Application @relation(fields: [applicationId], references: [id])
+ @@unique([applicationId, provider, accountCode])
+}
+model Notification {
+ id String @id @default(uuid())
+ applicationId String
+ idempotencyKey String
+ status String @default("PENDING")
+ recipient String
+ accountCode String
+ content Json
+ correlationId String
+ createdAt DateTime @default(now())
+ application Application @relation(fields: [applicationId], references: [id])
+ messages Message[]
+ @@unique([applicationId, idempotencyKey])
+}
+model Message {
+ id String @id @default(uuid())
+ notificationId String
+ providerMessageId String? @unique
+ status String @default("PENDING")
+ createdAt DateTime @default(now())
+ notification Notification @relation(fields: [notificationId], references: [id])
+ attempts MessageAttempt[]
+}
+model MessageAttempt {
+ id String @id @default(uuid())
+ messageId String
+ attempt Int
+ status String
+ errorCode String?
+ createdAt DateTime @default(now())
+ message Message @relation(fields: [messageId], references: [id])
+ @@unique([messageId, attempt])
+}
+model InboxEvent {
+ id String @id @default(uuid())
+ provider String
+ externalId String
+ payload Json
+ receivedAt DateTime @default(now())
+ @@unique([provider, externalId])
+}
+model OutboxEvent {
+ id String @id @default(uuid())
+ notificationId String @unique
+ type String
+ payload Json
+ occurredAt DateTime @default(now())
+ processedAt DateTime?
+ attempts Int @default(0)
+}

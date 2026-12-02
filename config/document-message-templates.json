@@ -1,0 +1,20 @@
+{
+  "CHANGE_INVOICE": {
+    "body": "🧾 *FACTURA ELECTRÓNICA*\nEstimado cliente, adjuntamos la factura electrónica correspondiente a su operación.\n¡Gracias por confiar en nosotros!\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  },
+  "REMITTANCE_INVOICE": {
+    "body": "🧾 *FACTURA ELECTRÓNICA*\nEstimado cliente, adjuntamos la factura electrónica correspondiente a su operación.\n¡Gracias por confiar en nosotros!\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  },
+  "REMITTANCE_RECEIPT": {
+    "body": "🌍 *COMPROBANTE DE ENVÍO DE REMESA*\nEstimado cliente, su envío de dinero ha sido registrado exitosamente.\n🔢 Código de remesa: {{codigo_remesa}}\n📍 País de destino: {{pais_destino}}\n📅 Fecha: {{fecha}}\nAdjuntamos el comprobante de su operación. Le recomendamos conservarlo para futuras consultas.\n¡Acercamos distancias, conectamos familias! 💙\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  },
+  "REMITTANCE_PAYMENT_RECEIPT": {
+    "body": "💰 *COMPROBANTE DE PAGO DE REMESA*\nEstimado cliente, el pago de su remesa se ha realizado exitosamente.\n📍 País de origen: {{pais_origen}}\n📅 Fecha: {{fecha}}\nAdjuntamos el comprobante correspondiente a su operación.\n¡Gracias por confiar en nuestros servicios! 💙\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  },
+  "NATIONAL_TRANSFER_RECEIPT": {
+    "body": "🇧🇴 *COMPROBANTE DE ENVÍO DE GIRO NACIONAL*\nEstimado cliente, su giro nacional ha sido registrado exitosamente.\n📍 Ciudad de destino: {{ciudad_destino}}\n📅 Fecha: {{fecha}}\nAdjuntamos el comprobante de su operación.\n¡Gracias por elegirnos! 💙\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  },
+  "NATIONAL_TRANSFER_PAYMENT_RECEIPT": {
+    "body": "💰 *COMPROBANTE DE PAGO DE GIRO NACIONAL*\nEstimado cliente, el pago de su giro nacional se ha realizado exitosamente.\n📅 Fecha: {{fecha}}\nAdjuntamos el comprobante correspondiente a su operación.\n¡Gracias por su preferencia! 💙\n*GAMBARTE BOLIVIA*\n*Giros y Remesas de Dinero*"
+  }
+}

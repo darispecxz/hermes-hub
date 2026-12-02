@@ -1,0 +1,23 @@
+{
+  "cashClosureSummary": {
+    "title": "✅ *CIERRE DE CAJA — {{fecha}}*",
+    "footer": "Resumen: {{cajas_conciliadas}} cajas conciliadas · {{cajas_con_diferencia}} con observación.\n*GAMBARTE BOLIVIA*"
+  },
+  "cashClosureException": {
+    "title": "⚠️ *DIFERENCIA DE CIERRE DE CAJA*",
+    "review": "Requiere revisión administrativa.\n*GAMBARTE BOLIVIA*"
+  },
+  "dailyProfit": {
+    "title": "📈 *UTILIDAD CAMBIARIA DIARIA*",
+    "footer": "*GAMBARTE BOLIVIA*"
+  },
+  "cashierRanking": {
+    "title": "🏆 *TOP 3 — UTILIDAD CAMBIARIA DIARIA*",
+    "footer": "*GAMBARTE BOLIVIA*"
+  },
+  "redistribution": {
+    "title": "💱 *OPORTUNIDADES DE REDISTRIBUCIÓN*",
+    "note": "ℹ️ Estimación basada en inventario, rotación y cotizaciones vigentes. Requiere validación operativa antes de ejecutar transferencias.",
+    "footer": "*GAMBARTE BOLIVIA*"
+  }
+}
