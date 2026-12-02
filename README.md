@@ -2,6 +2,10 @@
 
 Plataforma independiente de comunicaciones empresariales. La Fase 1 prepara API NestJS, worker, configuración validada, logs estructurados y dependencias de PostgreSQL/Redis. La mensajería saliente está deshabilitada por defecto.
 
+## Despliegue en VPS
+
+El perfil de producción y los pasos de instalación están en [docs/deployment-vps.md](docs/deployment-vps.md). Usa `docker-compose.prod.yml` con migraciones, secretos definidos por el entorno y la API enlazada a la interfaz local del VPS.
+
 ## Inicio local
 
 1. Copiar `.env.example` a `.env` y sustituir los valores de desarrollo.
