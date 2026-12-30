@@ -73,3 +73,46 @@ model OutboxEvent {
  processedAt DateTime?
  attempts Int @default(0)
 }
+
+// ====================================================================
+//  Bot conversacional de remesas (WhatsApp / Evolution).
+//  Tablas nuevas e independientes: ningún modelo anterior se modifica.
+// ====================================================================
+
+/// Estado del flujo por número de teléfono. Equivale a la tabla
+/// `conversaciones` del bot .NET original.
+model ConversationState {
+ phone String @id
+ step Int @default(0)
+ data Json
+ lastActivityAt DateTime @default(now())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([lastActivityAt])
+}
+
+/// Operación confirmada por el cliente pendiente de que la retome un agente.
+/// Existe porque cgrapi todavía no expone creación de orden ni de pago.
+model RemittanceLead {
+ id String @id @default(uuid())
+ phone String
+ quoteCode String?
+ senderFirstNames String
+ senderLastNames String
+ beneficiaryName String
+ amountBob Decimal? @db.Decimal(18, 2)
+ totalBob Decimal? @db.Decimal(18, 2)
+ status String @default("PENDING_AGENT")
+ createdAt DateTime @default(now())
+ @@index([phone])
+ @@index([status])
+}
+
+/// Deduplicación de entrantes. Propia del bot para no escribir en `InboxEvent`,
+/// que pertenece al camino de mensajería de producción.
+model BotInboxEvent {
+ externalId String @id
+ phone String
+ receivedAt DateTime @default(now())
+ @@index([receivedAt])
+}

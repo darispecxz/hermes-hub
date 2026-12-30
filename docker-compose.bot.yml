@@ -1,0 +1,19 @@
+# Añadido para el bot de WhatsApp: conecta el contenedor `api` a la red de
+# Evolution API, que corre en su propio stack (`evolution-local`).
+#
+# Hace falta porque Evolution publica su puerto sólo en el loopback del host
+# (`127.0.0.1:8080`), así que `host.docker.internal:8080` da timeout desde
+# dentro de un contenedor. Compartir red evita exponer Evolution a la LAN.
+#
+# Uso:
+#   docker compose -f docker-compose.dev.yml -f docker-compose.bot.yml up -d
+#
+# Con esto, BOT_EVOLUTION_BASE_URL debe ser http://evolution_api:8080
+services:
+  api:
+    networks: [default, evolution]
+
+networks:
+  evolution:
+    external: true
+    name: evolution-local_evolution-net

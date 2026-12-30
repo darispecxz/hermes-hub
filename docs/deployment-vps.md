@@ -31,3 +31,25 @@ curl --fail http://127.0.0.1:3001/health/live
 Publicar la API con un proxy HTTPS que apunte a `127.0.0.1:3001` y limitar el acceso de los endpoints de despacho de reportes a clientes autorizados. El endpoint `/health/live` solo confirma que el proceso NestJS responde; no verifica Gambarte, Evolution, PostgreSQL ni Redis. Hacer una prueba controlada con un destinatario interno antes de activar tráfico real.
 
 Si ya hay datos en otro PostgreSQL, este perfil crea una base nueva. Migrar o respaldar la base anterior antes de cambiar el destino de `DATABASE_URL`.
+
+## Actualización del bot de remesas
+
+El bot añade dos migraciones y permanece inactivo mientras `BOT_ENABLED=false`. En el VPS ya configurado, conservar `.env.production` y el archivo local `docker-compose.evolution.yml` que conecta `api` y `worker` con la red `hermes-evolution`. No usar `docker-compose.bot.yml` en ese VPS: ese archivo apunta a una red de desarrollo.
+
+```sh
+cd /opt/gambarte-bo/hermes-hub
+git pull --ff-only origin main
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.evolution.yml config --quiet
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.evolution.yml up -d --build
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.evolution.yml ps
+curl --fail http://127.0.0.1:3001/health/live
+```
+
+Antes de activar el bot, verificar que Gambarte API ya ofrezca `POST /api/integrations/hermes/remesa/cotizacion` y `/equivalencia`, que la instancia de Evolution dedicada esté `open`, y que el proxy HTTPS dirija `/bot/whatsapp/<token>` a HermesHub. Configurar `BOT_*` según `.env.production.example`, con `BOT_INTERACTIVE_BUTTONS=false`. La URL de Evolution para el bot debe ser el nombre resoluble desde el contenedor `api` en la red compartida; el nombre comprobado para este VPS es `http://gmb-bo-evolution-api-1:8080`. Cambiar `BOT_ENABLED=true` y recrear solo la API con **ambos** archivos Compose:
+
+```sh
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.evolution.yml up -d --no-deps --force-recreate api
+docker compose --env-file .env.production -f docker-compose.prod.yml -f docker-compose.evolution.yml logs --tail=60 api
+```
+
+La URL del webhook contiene un secreto. Evitar registrarla en el proxy y no compartirla en tickets o capturas.
